@@ -19,6 +19,9 @@ Each issue can span several releases. Ship one independently testable feature at
 | [#8](https://github.com/survi218/BankingApp/issues/8) | v0.20.0–v0.22.0 | 0.20 read-only chat · 0.21 spending comparisons · 0.22 statement summaries | API + web |
 | [#10](https://github.com/survi218/BankingApp/issues/10) | v0.23.0–v0.25.0 | 0.23 document ingestion · 0.24 cited policy answers · 0.25 MCP support agent and escalation | API + web |
 | [#11](https://github.com/survi218/BankingApp/issues/11) | v0.26.0–v0.27.0 | 0.26 offline anomaly evaluation · 0.27 advisory review UI | API + web |
+| [#12](https://github.com/survi218/BankingApp/issues/12) | v0.28.0–v0.31.0 | 0.28 shadow detection · 0.29 analyst queue · 0.30 customer reporting · 0.31 independent review and recovery | API + web |
+
+[Fraud release gates and rollback](FRAUD.md#release-and-recovery) · #12 depends on identity, transactions, event delivery and #11 evaluation.
 
 **Dependencies** — Establish PR checks, reproducible builds, minimal authentication and ownership checks with the first API slice. Use isolated environments and synthetic data until deployment controls are proven. #4 expands identity controls. #7 adds cloud delivery. Track #6 live updates and statement downloads through #9 before closing #6. Apply AI access controls and evaluation from the first assistant feature.
 
