@@ -14,7 +14,7 @@ Each issue can span several releases. Ship one independently testable feature at
 | [#5](https://github.com/survi218/BankingApp/issues/5) | v0.1.0–v0.3.0 | 0.1 account summaries · 0.2 internal transfers with retry protection · 0.3 transaction history and concurrency checks | API |
 | [#4](https://github.com/survi218/BankingApp/issues/4) | v0.4.0–v0.5.0 | 0.4 OIDC sign-in and session controls · 0.5 step-up MFA and access tests | API |
 | [#6](https://github.com/survi218/BankingApp/issues/6) | v0.6.0–v0.11.0 | 0.6 dashboard and history · 0.7 transfer review and receipts · 0.8 deposits and withdrawals · 0.9 recipients and payments · 0.10 registration, profile and appointments · 0.11 charts, themes and accessibility | Web + API as needed |
-| [#7](https://github.com/survi218/BankingApp/issues/7) | v0.12.0–v0.14.0 | 0.12 repeatable container builds · 0.13 AWS staging and rollback · 0.14 telemetry and load results | Delivery |
+| [#7](https://github.com/survi218/BankingApp/issues/7) | v0.12.0–v0.14.0 | [0.12 CI, scans and ECR · 0.13 AWS, migrations and traffic shifting · 0.14 telemetry, incidents and rollback](OPERATIONS.md) | Delivery |
 | [#9](https://github.com/survi218/BankingApp/issues/9) | v0.15.0–v0.19.0 | 0.15 Kafka outbox · 0.16 notifications and live updates · 0.17 statement downloads · 0.18 Redis · 0.19 resilience drills | API + web |
 | [#8](https://github.com/survi218/BankingApp/issues/8) | v0.20.0–v0.22.0 | 0.20 read-only chat · 0.21 spending comparisons · 0.22 statement summaries | API + web |
 | [#10](https://github.com/survi218/BankingApp/issues/10) | v0.23.0–v0.25.0 | 0.23 document ingestion · 0.24 cited policy answers · 0.25 MCP support agent and escalation | API + web |
