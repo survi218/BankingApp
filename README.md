@@ -5,7 +5,7 @@ Banking Application with Primary and Savings account.
 
 ## Modernization roadmap
 
-[Feature releases](RELEASES.md) · [Deployment ledger](RELEASES.md#deployment-ledger)
+[Delivery and operations](OPERATIONS.md) · [Feature releases](RELEASES.md) · [Deployment ledger](RELEASES.md#deployment-ledger)
 
 **Planning** · [Open the progress tracker](ROADMAP.md) · [Backend](ROADMAP.md#backend) · [Web UI](ROADMAP.md#web-ui) · [AI roadmap](ROADMAP.md#future-enhancements) · [Interview evidence](ROADMAP.md#interview-evidence)
 
