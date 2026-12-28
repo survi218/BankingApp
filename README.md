@@ -3,7 +3,11 @@ Banking Application with Primary and Savings account.
 
 ## Modernization roadmap
 
-**Planning** · [Open the progress tracker](ROADMAP.md) · [Backend](ROADMAP.md#backend) · [Web UI](ROADMAP.md#web-ui) · [Future enhancements](ROADMAP.md#future-enhancements)
+**Planning** · [Open the progress tracker](ROADMAP.md) · [Backend](ROADMAP.md#backend) · [Web UI](ROADMAP.md#web-ui) · [AI roadmap](ROADMAP.md#future-enhancements) · [Interview evidence](ROADMAP.md#interview-evidence)
+
+[Open implementation checklists](https://github.com/survi218/BankingApp/issues?q=is%3Aissue%20is%3Aopen%20Modernization) · [Start with the baseline](https://github.com/survi218/BankingApp/issues/3)
+
+The plan includes a read-only Spring AI assistant, spending analysis, policy search with citations and suspicious transaction insights. Each work area has acceptance tests and a demo prompt.
 
 This repository preserves the original application and its screenshots. The two new repositories contain planning documents. The first working milestone will let a user view primary and savings balances, transfer money between them and verify both balances after refreshing.
 
