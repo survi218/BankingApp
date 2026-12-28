@@ -36,10 +36,12 @@ GitHub Issues holds the checklists and completion status. This page maps the wor
 
 ## Working agreement
 
+[Feature versions and promotion rules](RELEASES.md) · [Deployment ledger](RELEASES.md#deployment-ledger)
+
 1. Pick the first unchecked task in the active issue. Add a comment with the owner, intended demo and any blocker.
 2. Create a short branch such as `feature/5-transfer-retry` in the API or web repository. Link the PR with `Refs survi218/BankingApp#5` so one PR does not close an entire work area.
 3. Check off the task in the issue after verification. Link the merged PR and CI run. Add screen evidence below for UI changes.
-4. Close the issue once its acceptance checks and interview demo are complete. Update the current focus here. Reopen it if a regression invalidates the evidence.
+4. Close the issue once its acceptance checks, release evidence and interview demo are complete. Update the current focus here. Reopen it if a regression invalidates the evidence.
 
 ## Baseline
 
