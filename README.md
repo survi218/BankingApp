@@ -1,4 +1,6 @@
 # BankingApp
+
+[Fraud detection and case review](FRAUD.md) · Planned in [#12](https://github.com/survi218/BankingApp/issues/12)
 Banking Application with Primary and Savings account.
 
 ## Modernization roadmap
