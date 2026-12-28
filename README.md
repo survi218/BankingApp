@@ -1,14 +1,28 @@
 # BankingApp
 Banking Application with Primary and Savings account.
 
-## Modernization
+## Modernization roadmap
 
-This repository preserves the original Spring MVC and Thymeleaf application. Work on its successor is split across two repositories.
+**Planning** · [Open the progress tracker](ROADMAP.md) · [Backend](ROADMAP.md#backend) · [Web UI](ROADMAP.md#web-ui) · [Future enhancements](ROADMAP.md#future-enhancements)
 
-- [banking-app-api](https://github.com/survi218/banking-app-api) — planned REST API using Java 25, Spring Boot 4, Spring Security, Spring Data JPA and MySQL.
-- [banking-app-web](https://github.com/survi218/banking-app-web) — independent TypeScript client, with Angular proposed for the UI.
+This repository preserves the original application and its screenshots. The two new repositories contain planning documents. The first working milestone will let a user view primary and savings balances, transfer money between them and verify both balances after refreshing.
 
-Both projects are in planning. The original screenshots below serve as a reference for the new interface.
+| Project | Proposed technologies | First deliverable |
+| --- | --- | --- |
+| [banking-app-api](https://github.com/survi218/banking-app-api) | Java 25, Spring Boot 4, Spring Security, JPA, MySQL, Flyway | A documented REST API with transaction tests |
+| [banking-app-web](https://github.com/survi218/banking-app-web) | Angular, TypeScript, Reactive Forms, Signals, Tailwind CSS | A responsive dashboard and transfer flow tested with Playwright |
+
+### Proposed architecture
+
+```mermaid
+flowchart TD
+    Web["Angular web client"] -->|"HTTPS · JSON"| API["Spring Boot REST API"]
+    API --> Security["Authentication and account access"]
+    Security --> Services["Account and transfer services"]
+    Services --> DB[("MySQL")]
+```
+
+[Compare the 12 original screens with the migration plan](ROADMAP.md#screen-inventory)
 
 # Technical Stack used to develop this app:
  - Spring-Boot
