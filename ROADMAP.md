@@ -4,7 +4,7 @@
 
 **Current focus** · [Baseline and regression suite #3](https://github.com/survi218/BankingApp/issues/3) · [Open work](https://github.com/survi218/BankingApp/issues?q=is%3Aissue%20is%3Aopen%20Modernization) · [Closed work](https://github.com/survi218/BankingApp/issues?q=is%3Aissue%20is%3Aclosed%20Modernization)
 
-The first demo is a transfer between two accounts. The final demo adds a read-only AI assistant that can explain spending and cite policy documents. All nine areas are in scope. The diagram shows dependencies, not completion.
+The first demo is a transfer between two accounts. The assistant demo adds a read-only AI assistant that can explain spending and cite policy documents. All ten areas are in scope. The diagram shows dependencies, not completion.
 
 ```mermaid
 flowchart TD
@@ -15,7 +15,8 @@ flowchart TD
     E --> F["Events and resilience"]
     E --> G["Read-only AI tools"]
     G --> H["Policy search and support"]
-    G --> I["Anomaly insights"]
+    F --> I["Anomaly evaluation"]
+    I --> J["Fraud alerts and case review"]
 ```
 
 ## Work tracker
@@ -33,6 +34,7 @@ GitHub Issues holds the checklists and completion status. This page maps the wor
 | [AI banking assistant and spending analysis #8](https://github.com/survi218/BankingApp/issues/8) | Show which numbers came from code and which words came from the model. Demonstrate a denied request. |
 | [AI policy search and support agents #10](https://github.com/survi218/BankingApp/issues/10) | Trace a policy answer to its source and demonstrate when the agent declines to answer. |
 | [Suspicious transaction insights #11](https://github.com/survi218/BankingApp/issues/11) | Explain the cost of false positives and how the evaluation set was constructed. |
+| [Fraud detection #12](https://github.com/survi218/BankingApp/issues/12) | Trace a transfer through [detection and independent review](FRAUD.md). Demonstrate duplicate suppression and access denial. |
 
 ## Working agreement
 
