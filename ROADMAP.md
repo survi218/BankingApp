@@ -116,6 +116,8 @@ The new repository can start directly on the target stack. If porting legacy cod
 
 ## Release
 
+[Delivery and operations](OPERATIONS.md) defines the 17 acceptance checks and staging incident runbook. Record sign-off in issue #7.
+
 [Delivery, AWS and observability #7](https://github.com/survi218/BankingApp/issues/7) and [Events, notifications and resilience #9](https://github.com/survi218/BankingApp/issues/9) cover Docker, CI, AWS infrastructure, monitoring, events and recovery. The release gate is a clean deployment, a verified rollback and reconciliation of balances on synthetic data.
 
 ## Future enhancements
