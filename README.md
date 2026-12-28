@@ -1,6 +1,15 @@
 # BankingApp
 Banking Application with Primary and Savings account.
 
+## Modernization
+
+This repository preserves the original Spring MVC and Thymeleaf application. Work on its successor is split across two repositories.
+
+- [banking-app-api](https://github.com/survi218/banking-app-api) — planned REST API using Java 25, Spring Boot 4, Spring Security, Spring Data JPA and MySQL.
+- [banking-app-web](https://github.com/survi218/banking-app-web) — independent TypeScript client, with Angular proposed for the UI.
+
+Both projects are in planning. The original screenshots below serve as a reference for the new interface.
+
 # Technical Stack used to develop this app:
  - Spring-Boot
  - SpringWebMVC
