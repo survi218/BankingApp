@@ -2,25 +2,48 @@
 
 [Original app and screenshots](README.md) · [banking-app-api](https://github.com/survi218/banking-app-api) · [banking-app-web](https://github.com/survi218/banking-app-web)
 
-**Stage — Planning.** The first release targets the original banking workflows. Angular is the proposed client. MySQL stays in the first release so the team can check behavior against the original database model.
+**Current focus** · [Baseline and regression suite #3](https://github.com/survi218/BankingApp/issues/3) · [Open work](https://github.com/survi218/BankingApp/issues?q=is%3Aissue%20is%3Aopen%20Modernization) · [Closed work](https://github.com/survi218/BankingApp/issues?q=is%3Aissue%20is%3Aclosed%20Modernization)
 
-| Milestone | Status | Ready when |
-| --- | --- | --- |
-| 0 · [Baseline](#baseline) | In progress | Original flows have reproducible examples and expected results |
-| 1 · [Accounts and transfers](#first-working-flow) | Planned | A transfer passes browser, API and database checks |
-| 2 · [Remaining screens](#screen-inventory) | Planned | All 12 screens have verified replacements |
-| 3 · [Release](#release) | Planned | Both builds pass CI and a clean deployment and rollback have been demonstrated |
-| 4 · [Future enhancements](#future-enhancements) | Optional | Each proposal has an agreed use case and test plan |
+The first demo is a transfer between two accounts. The final demo adds a read-only AI assistant that can explain spending and cite policy documents. All nine areas are in scope. The diagram shows dependencies, not completion.
 
-**How to update this tracker** — Edit this file in GitHub. Change `[ ]` to `[x]` when the check passes, add a link to the merged PR or test run beside it and update the milestone status. Use **Blocked** with a short reason when work cannot proceed. For each screen, replace the dashes with API PR, UI PR and end-to-end test links. A dash means evidence is pending.
+```mermaid
+flowchart TD
+    A["Baseline and regression tests"] --> B["API and identity"]
+    B --> C["Account transfer demo"]
+    C --> D["All 12 screens"]
+    D --> E["Delivery and observability"]
+    E --> F["Events and resilience"]
+    E --> G["Read-only AI tools"]
+    G --> H["Policy search and support"]
+    G --> I["Anomaly insights"]
+```
+
+## Work tracker
+
+GitHub Issues holds the checklists and completion status. This page maps the work to demos and records screen-level evidence. The issue links above filter live status. Markdown tables are maintained manually.
+
+| Work area | Evidence to show |
+| --- | --- |
+| [Baseline and regression suite #3](https://github.com/survi218/BankingApp/issues/3) | Which behavior did the baseline uncover that a context-load test would miss? |
+| [Spring Boot API and transaction integrity #5](https://github.com/survi218/BankingApp/issues/5) | Demonstrate a retry and a rollback. Explain transaction boundaries and the database locking tradeoff. |
+| [Identity, authorization and MFA #4](https://github.com/survi218/BankingApp/issues/4) | Show where authentication ends and resource authorization begins. |
+| [Angular client and screen parity #6](https://github.com/survi218/BankingApp/issues/6) | Walk through the move from server-rendered forms to an independent typed client and compare one screen before and after. |
+| [Delivery, AWS and observability #7](https://github.com/survi218/BankingApp/issues/7) | Demonstrate how a failed transfer can be diagnosed without exposing customer data. |
+| [Events, notifications and resilience #9](https://github.com/survi218/BankingApp/issues/9) | Explain the failure between committing a transfer and notifying the recipient. Show how recovery works. |
+| [AI banking assistant and spending analysis #8](https://github.com/survi218/BankingApp/issues/8) | Show which numbers came from code and which words came from the model. Demonstrate a denied request. |
+| [AI policy search and support agents #10](https://github.com/survi218/BankingApp/issues/10) | Trace a policy answer to its source and demonstrate when the agent declines to answer. |
+| [Suspicious transaction insights #11](https://github.com/survi218/BankingApp/issues/11) | Explain the cost of false positives and how the evaluation set was constructed. |
+
+## Working agreement
+
+1. Pick the first unchecked task in the active issue. Add a comment with the owner, intended demo and any blocker.
+2. Create a short branch such as `feature/5-transfer-retry` in the API or web repository. Link the PR with `Refs survi218/BankingApp#5` so one PR does not close an entire work area.
+3. Check off the task in the issue after verification. Link the merged PR and CI run. Add screen evidence below for UI changes.
+4. Close the issue once its acceptance checks and interview demo are complete. Update the current focus here. Reopen it if a regression invalidates the evidence.
 
 ## Baseline
 
-- [x] Create separate API and web repositories and document their connection to the original app.
-- [x] Map [five controllers](src/main/java/com/vidiyalas/bank/controller) to [12 Thymeleaf screens](src/main/resources/templates) by inspecting the source.
-- [ ] Run the original application in isolation with synthetic data. Document setup, schema, test users and expected balances.
-- [ ] Record success and error cases for each screen. Flag unexpected behavior for review before making it a requirement.
-- [ ] Evaluate [Dockerfile PR #1](https://github.com/survi218/BankingApp/pull/1) and [Compose PR #2](https://github.com/survi218/BankingApp/pull/2) from @KaranBhand for local reproduction. Record the review separately from the new builds.
+[Baseline and regression suite #3](https://github.com/survi218/BankingApp/issues/3) covers the original [controllers](src/main/java/com/vidiyalas/bank/controller), [templates](src/main/resources/templates), database fixtures and regression suite. Review [Dockerfile #1](https://github.com/survi218/BankingApp/pull/1) and [Compose #2](https://github.com/survi218/BankingApp/pull/2) from @KaranBhand separately.
 
 ## First working flow
 
@@ -79,61 +102,41 @@ Each source link opens the original template. The shared [header](src/main/resou
 
 ## Backend
 
-Work in [banking-app-api](https://github.com/survi218/banking-app-api). Start with one Spring Boot application organized into account, transfer, recipient and appointment modules.
+[Spring Boot API and transaction integrity #5](https://github.com/survi218/BankingApp/issues/5) and [Identity, authorization and MFA #4](https://github.com/survi218/BankingApp/issues/4) cover the Java 25, Spring Boot 4 modular monolith. Start with MySQL and Flyway. Keep PostgreSQL with pgvector separate for document retrieval. Extract services only when independent deployment or scaling justifies the operational cost.
 
-- [ ] Bootstrap Java 25, Spring Boot 4 and Maven. Publish a versioned OpenAPI contract for account summaries, transfers, receipts and errors.
-- [ ] Use Spring Data JPA, MySQL and Flyway. Define decimal precision, currency and rounding rules. Reconcile balances before and after migration using synthetic fixtures.
-- [ ] Configure Spring Security and document the browser session model, CSRF protection and allowed origins. Test ownership on every account and recipient operation.
-- [ ] Implement transfers with BigDecimal, transaction boundaries, concurrency controls and request keys scoped to the user. Redact sensitive data in logs.
-- [ ] Use JUnit Jupiter, Mockito and Testcontainers with MySQL to automate the first working flow, including rollback and retries.
-- [ ] Complete the other screen contracts and link their tests in the inventory. Document any intentional differences from the original.
+The new repository can start directly on the target stack. If porting legacy code requires an incremental upgrade, use isolated checkpoints through Boot 1.5, 2.7 and 3.x before 4.x. Compile and run regression checks at each checkpoint. Keep the original application intact.
 
 ## Web UI
 
-Work in [banking-app-web](https://github.com/survi218/banking-app-web). Keep the client independently buildable and deployable.
-
-- [ ] Confirm Angular or React before scaffolding. The proposed Angular stack uses TypeScript, standalone components, Router, Signals, Reactive Forms and Tailwind CSS.
-- [ ] Generate a typed client from OpenAPI. Use mock responses for development and check the client against the running API in CI.
-- [ ] Build navigation, sign-in and the account dashboard. Cover loading, empty, error and expired-session states.
-- [ ] Implement transfer review, duplicate-submit prevention, receipt display and balance refresh. Preserve the request key for retries.
-- [ ] Complete the remaining screens. Compare with the original screenshots and test keyboard navigation, focus, form labels, contrast and mobile layouts.
-- [ ] Run Playwright against both applications with seeded users. Link passing browser tests to each screen.
+[Angular client and screen parity #6](https://github.com/survi218/BankingApp/issues/6) covers the proposed Angular client, TypeScript, Reactive Forms, Signals, Tailwind CSS and Playwright. Confirm the framework before scaffolding. Use the inventory above to compare each replacement with the original screen.
 
 ## Release
 
-- [ ] Provide Docker builds and a Docker Compose setup for the API, web client and MySQL. Document a clean start with sample data.
-- [ ] Configure GitHub Actions in each repository for builds, tests, dependency checks and OpenAPI compatibility. Run the browser suite against pinned versions of both projects.
-- [ ] Rehearse a staging deployment using Terraform, AWS ECS Fargate, RDS and a static web build on S3 behind CloudFront. Store credentials in Secrets Manager.
-- [ ] Instrument requests with OpenTelemetry and CloudWatch. Verify alerts for failed transfers and elevated latency using synthetic traffic.
-- [ ] Demonstrate database restore, balance reconciliation and rollback to a compatible release. Record the tested API and web versions.
+[Delivery, AWS and observability #7](https://github.com/survi218/BankingApp/issues/7) and [Events, notifications and resilience #9](https://github.com/survi218/BankingApp/issues/9) cover Docker, CI, AWS infrastructure, monitoring, events and recovery. The release gate is a clean deployment, a verified rollback and reconciliation of balances on synthetic data.
 
 ## Future enhancements
 
-These proposals are outside the first release. Choose them individually after the original workflows pass.
+AI is a planned delivery phase. Keep financial actions in the authenticated application with explicit confirmation. The assistant has read-only tools.
 
-<details>
-<summary>Account security and customer experience</summary>
+- [AI banking assistant and spending analysis #8](https://github.com/survi218/BankingApp/issues/8) — Spring AI, Bedrock, chat history, tool calling, structured output and statement summaries.
+- [AI policy search and support agents #10](https://github.com/survi218/BankingApp/issues/10) — embeddings, pgvector, RAG, citations, MCP, support agents, guardrails and evaluation.
+- [Suspicious transaction insights #11](https://github.com/survi218/BankingApp/issues/11) — anomaly detection with measured false positives and human review.
 
-- [ ] Evaluate OpenID Connect and MFA for sign-in and step-up verification.
-- [ ] Add downloadable statements with access controls, spending charts and optional dark mode.
-- [ ] Test opt-in notifications through SQS and Amazon SES with duplicate event handling.
+## Interview evidence
 
-</details>
+Copy this template into the closing comment for each issue. Use only observed results and public-safe synthetic examples.
 
-<details>
-<summary>Events, performance and operations</summary>
+| Prompt | What to record |
+| --- | --- |
+| Problem | Original behavior, business risk and a reproducible example |
+| Decision | Alternatives considered and the tradeoff behind the choice |
+| Implementation | Personal contribution, assistance used and links to reviewed code |
+| Verification | Test run, failure case, before and after measurements with sample size |
+| Demo | Short recording or steps to reproduce with fixtures |
+| Limitation | Remaining risk and the next improvement |
 
-- [ ] Evaluate Kafka with a transactional outbox for committed transfer events. Test replay and duplicate delivery.
-- [ ] Benchmark Redis for rate limiting and non-sensitive reference data. Keep authoritative balances in MySQL.
-- [ ] Evaluate Prometheus and Grafana dashboards and Resilience4j for external service failures.
+**Example AI demo** — Ask how restaurant spending changed across two consecutive three-month periods. Compare the answer with independently calculated fixture totals, show the authorized tool trace and repeat with another user's account. The second request must be denied. Record the actual outcome before describing it as a completed feature.
 
-</details>
+## Effort planning
 
-<details>
-<summary>Read-only AI assistant</summary>
-
-- [ ] Prototype spending questions with Spring AI and Amazon Bedrock using synthetic transactions. Calculate totals in backend code.
-- [ ] Evaluate policy search with retrieval-augmented generation, citations and a separate PostgreSQL/pgvector index for approved documents.
-- [ ] Test access isolation, prompt injection, unsupported answers and sensitive-data leakage. Expose only read-only tools and keep payment execution outside the assistant.
-
-</details>
+The initial estimate of 5–10 weeks assumed 2–3 hours daily and a smaller AI prototype. Re-estimate the expanded scope after the baseline. Track actual hours and remaining work in each issue. Tool comparisons are development notes, not release requirements.
