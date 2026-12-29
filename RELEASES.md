@@ -20,6 +20,7 @@ Each issue can span several releases. Ship one independently testable feature at
 | [#10](https://github.com/survi218/BankingApp/issues/10) | v0.23.0–v0.25.0 | 0.23 document ingestion · 0.24 cited policy answers · 0.25 MCP support agent and escalation | API + web |
 | [#11](https://github.com/survi218/BankingApp/issues/11) | v0.26.0–v0.27.0 | 0.26 offline anomaly evaluation · 0.27 advisory review UI | API + web |
 | [#12](https://github.com/survi218/BankingApp/issues/12) | v0.28.0–v0.31.0 | 0.28 shadow detection · 0.29 analyst queue · 0.30 customer reporting · 0.31 independent review and recovery | API + web |
+| [#13](https://github.com/survi218/BankingApp/issues/13) | v0.32.0–v0.37.0 | [0.32 Compose · 0.33 local Kubernetes · 0.34 probes and configuration · 0.35 GitOps · 0.36 scaling and rollback · 0.37 EKS rehearsal](KUBERNETES.md) | API + web + platform |
 
 [Fraud release gates and rollback](FRAUD.md#release-and-recovery) · #12 depends on identity, transactions, event delivery and #11 evaluation.
 
