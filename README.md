@@ -13,12 +13,18 @@ Banking Application with Primary and Savings account.
 
 The plan includes a read-only Spring AI assistant, spending analysis, policy search with citations and suspicious transaction insights. Each work area has acceptance tests and a demo prompt.
 
-This repository preserves the original application and its screenshots. The two new repositories contain planning documents. The first working milestone will let a user view primary and savings balances, transfer money between them and verify both balances after refreshing.
+This repository preserves the original application and its screenshots. The two new repositories have read-only account previews under review. The first working milestone will let a user view primary and savings balances, transfer money between them and verify both balances after refreshing.
 
 | Project | Proposed technologies | First deliverable |
 | --- | --- | --- |
-| [banking-app-api](https://github.com/survi218/banking-app-api) | Java 25, Spring Boot 4, Spring Security, JPA, MySQL, Flyway | A documented REST API with transaction tests |
+| [banking-app-api](https://github.com/survi218/banking-app-api) | Java 25, Spring Boot 4, Spring Security, JPA, PostgreSQL, Flyway | A documented REST API with transaction tests |
 | [banking-app-web](https://github.com/survi218/banking-app-web) | Angular, TypeScript, Reactive Forms, Signals, Tailwind CSS | A responsive dashboard and transfer flow tested with Playwright |
+
+### Distributed systems and deployment
+
+[Docker and Kubernetes plan](KUBERNETES.md) · [Issue #13](https://github.com/survi218/BankingApp/issues/13)
+
+The [API](https://github.com/survi218/banking-app-api/pull/1) and [web](https://github.com/survi218/banking-app-web/pull/1) previews include Docker builds. The next exercises cover local orchestration, rolling upgrades, safe retries and duplicate event handling. ECS Fargate and EKS are separate deployment options.
 
 ### Proposed architecture
 
@@ -27,7 +33,7 @@ flowchart TD
     Web["Angular web client"] -->|"HTTPS · JSON"| API["Spring Boot REST API"]
     API --> Security["Authentication and account access"]
     Security --> Services["Account and transfer services"]
-    Services --> DB[("MySQL")]
+    Services --> DB[("PostgreSQL")]
 ```
 
 [Compare the 12 original screens with the migration plan](ROADMAP.md#screen-inventory)
