@@ -4,7 +4,7 @@
 
 **Current focus** · [Baseline and regression suite #3](https://github.com/survi218/BankingApp/issues/3) · [Open work](https://github.com/survi218/BankingApp/issues?q=is%3Aissue%20is%3Aopen%20Modernization) · [Closed work](https://github.com/survi218/BankingApp/issues?q=is%3Aissue%20is%3Aclosed%20Modernization)
 
-The first demo is a transfer between two accounts. The assistant demo adds a read-only AI assistant that can explain spending and cite policy documents. All ten areas are in scope. The diagram shows dependencies, not completion.
+The first demo is a transfer between two accounts. The assistant demo adds a read-only AI assistant that can explain spending and cite policy documents. All eleven areas are in scope. The diagram shows dependencies, not completion.
 
 ```mermaid
 flowchart TD
@@ -12,6 +12,7 @@ flowchart TD
     B --> C["Account transfer demo"]
     C --> D["All 12 screens"]
     D --> E["Delivery and observability"]
+    E --> K["Kubernetes and GitOps"]
     E --> F["Events and resilience"]
     E --> G["Read-only AI tools"]
     G --> H["Policy search and support"]
@@ -35,6 +36,7 @@ GitHub Issues holds the checklists and completion status. This page maps the wor
 | [AI policy search and support agents #10](https://github.com/survi218/BankingApp/issues/10) | Trace a policy answer to its source and demonstrate when the agent declines to answer. |
 | [Suspicious transaction insights #11](https://github.com/survi218/BankingApp/issues/11) | Explain the cost of false positives and how the evaluation set was constructed. |
 | [Fraud detection #12](https://github.com/survi218/BankingApp/issues/12) | Trace a transfer through [detection and independent review](FRAUD.md). Demonstrate duplicate suppression and access denial. |
+| [Docker and Kubernetes #13](https://github.com/survi218/BankingApp/issues/13) | [Demonstrate service discovery, autoscaling and recovery](KUBERNETES.md) during a rolling deployment. |
 
 ## Working agreement
 
@@ -113,6 +115,10 @@ The new repository can start directly on the target stack. If porting legacy cod
 ## Web UI
 
 [Angular client and screen parity #6](https://github.com/survi218/BankingApp/issues/6) covers the proposed Angular client, TypeScript, Reactive Forms, Signals, Tailwind CSS and Playwright. Confirm the framework before scaffolding. Use the inventory above to compare each replacement with the original screen.
+
+## Distributed systems
+
+Connect #5, #9 and #13. Retry a simulated transfer after a lost response, replay the resulting Kafka event and restart a replica. Verify one debit, one credit and one notification. Trace the request across services and explain where eventual consistency is acceptable.
 
 ## Release
 
