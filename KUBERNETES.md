@@ -4,6 +4,17 @@
 
 **Status** — The [API preview](https://github.com/survi218/banking-app-api/pull/1) includes a Dockerfile and Compose configuration. The [web preview](https://github.com/survi218/banking-app-web/pull/1) includes a multi-stage Angular and Nginx build. Full container verification is pending. Kubernetes manifests, charts and clusters are planned.
 
+## Deployment decision
+
+**Accepted · December 28, 2026** — Maintain two independent deployment options for the same application. Use Docker Compose for daily development. Neither deployment requires the other to be running.
+
+| Option | Deployment boundary | Verification |
+| --- | --- | --- |
+| [ECS Fargate · #7](https://github.com/survi218/BankingApp/issues/7) | ECS service behind an ALB, with the web bundle on S3 and CloudFront | Verify target health, a controlled traffic shift and rollback to the previous task definition and web bundle. |
+| [Kubernetes · #13](https://github.com/survi218/BankingApp/issues/13) | API and web Deployments on kind or Minikube first, followed by a separately approved EKS rehearsal | Verify Ingress routing, Pod replacement, autoscaling, rolling updates and GitOps rollback. |
+
+Use the same API image digest, web source revision and synthetic fixtures for both trials. Run the same account summary and retry tests. Record setup time, recovery time, errors and operational differences in separate [deployment ledger](RELEASES.md#deployment-ledger) entries.
+
 ## Choose the environment
 
 ```mermaid
