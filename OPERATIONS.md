@@ -49,6 +49,10 @@ flowchart TD
 | O16 | Incident management | Platform | Run a simulated outage using the runbook below. Capture detection and recovery times, a sanitized timeline and follow-up issues with owners. |
 | O17 | Immutable rollback | API + web | Restore the previous API digest, web bundle and compatible configuration without rebuilding. Verify schema compatibility, smoke tests, balances and duplicate counts. |
 
+## Distributed systems and Kubernetes
+
+[Issue #13](https://github.com/survi218/BankingApp/issues/13) extends the [deployment exercises](KUBERNETES.md) with an independent Kubernetes track. During replica replacement, capture readiness changes, retries, duplicate event counts and ledger reconciliation alongside the O12–O17 evidence. Keep the ECS rollout checks in #7.
+
 ## Promotion controls
 
 - Keep untrusted PR checks separate from publishing. Use minimal GitHub permissions, reviewed action revisions and short-lived AWS credentials via OIDC restricted to the intended repository and environment. Require approval for privileged deployments. Never place secrets in Terraform outputs or public logs.
